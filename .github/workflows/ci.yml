@@ -1,0 +1,48 @@
+name: Cross-Platform CI
+
+on:
+  push:
+    branches: [develop, master]
+  pull_request:
+    branches: [develop, master]
+
+jobs:
+  build-and-test:
+    name: Build & Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Run CI build and tests (Linux / macOS)
+        if: runner.os != 'Windows'
+        run: |
+          chmod +x ./ci.sh
+          ./ci.sh
+
+      - name: Run CI build and tests (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: ci.bat
+
+      - name: Upload hello executable artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: hello-${{ matrix.os }}
+          path: |
+            build/hello
+            build/hello.cmd
+            build/index.js
+            build/math.js
+          if-no-files-found: error
