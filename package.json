@@ -1,0 +1,19 @@
+{
+  "name": "apks-lab1-hello-ts",
+  "version": "1.0.0",
+  "description": "Cross-platform TypeScript Hello World project with Vitest and GitHub Actions (APKS Lab 1, Variant 6)",
+  "main": "build/index.js",
+  "scripts": {
+    "build": "tsc && node scripts/make-hello.mjs",
+    "start": "node build/index.js",
+    "test": "vitest run",
+    "check": "npm run build && npm test"
+  },
+  "author": "Kononchuk Andrii Oleksandrovych (KI-406)",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
